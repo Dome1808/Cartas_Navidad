@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄Carta Navideña
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄Carta Navideña</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { box-sizing: border-box; }
+    .script-font { font-family: 'Great Vibes', cursive; }
+    .body-font { font-family: 'Nunito', sans-serif; }
+
+    /* Snowflake + background anims */
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .snowflake {
+      position: absolute;
+      color: white;
+      pointer-events: none;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    .twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .float { animation: float 3s ease-in-out infinite; }
+
+    /* Bombillitos arriba */
+    .lights-strip{
+      position:absolute;
+      top:10px;
+      left:0;
+      right:0;
+      height:40px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      padding:6px 12px;
+      pointer-events:none;
+      z-index:20;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
+    }
+    .bulb{
+      width:12px;
+      height:18px;
+      border-radius: 10px 10px 12px 12px;
+      position:relative;
+      animation: twinkle2 1.6s infinite ease-in-out;
+    }
+    .bulb::before{
+      content:"";
+      position:absolute;
+      top:-7px;
+      left:50%;
+      width:10px;
+      height:7px;
+      transform:translateX(-50%);
+      border-radius:4px;
+      background: rgba(255,255,255,.35);
+    }
+    .b1{ background:#ff4d6d; animation-delay:0s; }
+    .b2{ background:#4cc9f0; animation-delay:.2s; }
+    .b3{ background:#f6c445; animation-delay:.4s; }
+    .b4{ background:#7ae582; animation-delay:.6s; }
+    @keyframes twinkle2{
+      0%,100%{opacity:.6; transform:translateY(0)}
+      50%{opacity:1; transform:translateY(3px)}
+    }
+
+    /* Envelope styles */
+    .envelope-container {
+      perspective: 1000px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      transition: transform 0.3s ease;
+      transform-style: preserve-3d; /* ✅ 3D real */
+    }
+    @media (min-width: 640px) {
+      .envelope { width: 350px; height: 220px; }
+    }
+    .envelope:hover { transform: scale(1.02); }
+
+    .envelope-body {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #c41e3a 0%, #8b0000 100%);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(165deg, #dc3545 0%, #c41e3a 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s ease-in-out;
+      z-index: 10;
+      border-radius: 8px 8px 0 0;
+      backface-visibility: hidden;
+    }
+    .envelope-flap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+    }
+
+    /* ✅ Abierta: solapa gira y queda por debajo de la carta */
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 4;
+    }
+
+    .envelope-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(165deg, #f5e6d3 0%, #e8d4b8 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      z-index: 3;
+    }
+
+    /* Gold seal */
+    .seal {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #ffd700 0%, #b8860b 100%);
+      border-radius: 50%;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      transition: opacity 0.3s ease;
+    }
+    .envelope.open .seal { opacity: 0; }
+
+    /* Pocket: no sobresale cerrada */
+    .pocket{
+      position:absolute;
+      inset:0;
+      border-radius:8px;
+      overflow:hidden;
+      z-index: 5;
+      pointer-events:none;
+    }
+    .envelope.open .pocket,
+    .envelope.closing .pocket{
+      overflow:visible;
+      pointer-events:auto;
+    }
+
+    /* Animaciones carta */
+    @keyframes card-rise {
+      0% { transform: translateX(-50%) translateY(0); opacity: 0; }
+      100% { transform: translateX(-50%) translateY(-180px); opacity: 1; }
+    }
+    @keyframes card-rise-mobile {
+      0% { transform: translateX(-50%) translateY(0); opacity: 0; }
+      100% { transform: translateX(-50%) translateY(-140px); opacity: 1; }
+    }
+
+    /* ✅ NUEVO: cerrar (invertida) */
+    @keyframes card-fall {
+      0% { transform: translateX(-50%) translateY(-180px); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(60%); opacity: 0; }
+    }
+    @keyframes card-fall-mobile {
+      0% { transform: translateX(-50%) translateY(-140px); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(60%); opacity: 0; }
+    }
+
+    .letter-card {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%) translateY(60%);
+      width: 90%;
+      min-height: 200px;
+      background: linear-gradient(135deg, #fffef9 0%, #f5f0e6 100%);
+      border-radius: 8px;
+      padding: 24px 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      z-index: 6;
+      opacity: 0;
+      border: 2px solid #d4af37;
+      will-change: transform, opacity;
+
+      max-height: min(70vh, 520px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    @media (min-width: 640px) {
+      .letter-card { padding: 30px 25px; min-height: 250px; }
+    }
+
+    .letter-card::-webkit-scrollbar { width: 8px; }
+    .letter-card::-webkit-scrollbar-thumb { background: rgba(0,0,0,.18); border-radius: 999px; }
+    .letter-card::-webkit-scrollbar-track { background: transparent; }
+
+    /* ✅ Abriendo */
+    .envelope.open .letter-card {
+      z-index: 30;
+      animation: card-rise-mobile 0.8s ease-in-out 0.15s forwards;
+    }
+    @media (min-width: 640px) {
+      .envelope.open .letter-card { animation: card-rise 0.8s ease-in-out 0.15s forwards; }
+    }
+
+    /* ✅ Cerrando */
+    .envelope.closing .letter-card {
+      z-index: 30;
+      animation: card-fall-mobile 0.7s ease-in-out forwards;
+    }
+    @media (min-width: 640px) {
+      .envelope.closing .letter-card { animation: card-fall 0.7s ease-in-out forwards; }
+    }
+
+    /* Contenido carta */
+    .letter-content{
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      border: 1px dashed #c41e3a;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .letter-footer{
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    /* Click hint */
+    .click-hint {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 14px;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="h-full body-font overflow-hidden">
+  <main id="main-container" class="relative h-full w-full flex items-center justify-center overflow-hidden" role="main">
+    <div id="bg-layer" class="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#1a2744] to-[#0d1f3c]"></div>
+
+    <div id="stars" class="absolute inset-0 pointer-events-none"></div>
+    <div id="snowflakes" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <div class="absolute top-0 left-0 right-0 z-10">
+      <div class="lights-strip" aria-hidden="true">
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+      </div>
+    </div>
+
+    <div class="absolute bottom-4 left-4 text-4xl float z-10" style="animation-delay: 0.2s">🎄</div>
+    <div class="absolute bottom-4 right-4 text-4xl float z-10" style="animation-delay: 0.5s">🎄</div>
+    <div class="absolute top-16 left-4 text-2xl float z-10" style="animation-delay: 0.3s">⭐</div>
+    <div class="absolute top-16 right-4 text-2xl float z-10" style="animation-delay: 0.7s">⭐</div>
+
+    <div class="absolute bottom-4 left-1/4 text-3xl float z-10 hidden sm:block" style="animation-delay: 0.4s">🎁</div>
+    <div class="absolute bottom-4 right-1/4 text-3xl float z-10 hidden sm:block" style="animation-delay: 0.6s">🎁</div>
+
+    <div class="envelope-container z-20 mt-16" id="envelope-container" role="button" aria-label="Haz clic para abrir el sobre" tabindex="0">
+      <div class="envelope" id="envelope">
+        <div class="envelope-body"></div>
+        <div class="envelope-inner"></div>
+
+        <div class="pocket">
+          <div class="letter-card" id="letter-card">
+            <div class="letter-content">
+              <div class="text-center mb-2">
+                <span class="text-xl">🎄</span> <span class="text-lg">✨</span> <span class="text-xl">🎄</span>
+              </div>
+
+              <h1 id="greeting-title" class="script-font text-3xl sm:text-4xl text-center mb-3" style="color: #c41e3a;">
+                ¡Feliz Navidad y Año Nuevo, querida familia!
+              </h1>
+
+              <p id="main-message" class="text-center text-sm sm:text-base mb-6 px-2 leading-relaxed" style="color: #2d3748;">
+                En esta Navidad quiero agradecer a Dios por tenerlos en mi vida.
+Ustedes son mi apoyo, mi refugio, mi lugar seguro y mi mayor bendición.
+Gracias por el amor, la paciencia, los consejos y por estar siempre,
+incluso en los momentos difíciles.
+
+Que estas fiestas llenen nuestro hogar de paz, unión y alegría,
+y que el nuevo año nos regale salud, tranquilidad y muchos momentos
+para compartir juntos.
+
+Los amo con todo mi corazón 💖
+              </p>
+
+              <p id="closing-message" class="text-center text-sm sm:text-base italic mb-2" style="color: #4a5568;">
+                  Con todo mi cariño y los mejores deseos
+                </p>
+
+                <p id="sender-name" class="script-font text-xl sm:text-2xl text-center" style="color: #b8860b;">
+                  Eli 💝
+                </p>
+
+                <div class="text-center mt-2">
+                  <span class="text-sm">❄️</span> <span class="text-xs">🎅</span> <span class="text-sm">❄️</span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-flap"></div>
+        <div class="seal"><span class="text-xl">❄️</span></div>
+      </div>
+
+      <p class="click-hint body-font" id="click-hint">✉️ Haz clic para abrir ✉️</p>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 h-8 flex items-center justify-center gap-2 z-10">
+      <span>🍃</span><span style="color:#c41e3a;">●</span><span style="color:#c41e3a;">●</span>
+      <span>🍃</span><span style="color:#c41e3a;">●</span><span style="color:#c41e3a;">●</span>
+      <span>🍃</span><span style="color:#c41e3a;">●</span><span style="color:#c41e3a;">●</span>
+      <span>🍃</span>
+    </div>
+  </main>
+
+  <button id="musicBtn"
+    style="position:fixed;right:16px;bottom:16px;z-index:9999;
+           background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.25);
+           backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px;cursor:pointer;">
+    🔊 Música: OFF
+  </button>
+
+  <script>
+    /* =======================
+       🎵 MÚSICA (melodía)
+    ======================= */
+    let audioCtx = null;
+    let musicOn = false;
+    let musicTimer = null;
+
+    const melody = [
+      [659,200],[659,200],[659,400],
+      [659,200],[659,200],[659,400],
+      [659,200],[784,200],[523,200],[587,200],[659,600],
+      [698,200],[698,200],[698,200],[698,200],[698,200],
+      [659,200],[659,200],[659,200],
+      [587,200],[587,200],[659,200],[587,400],[784,400]
+    ];
+
+    function ensureAudio(){
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if(audioCtx.state === "suspended"){
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, ms){
+      if(!audioCtx) return;
+
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+
+      o.type = "sine";
+      o.frequency.value = freq;
+
+      g.gain.value = 0.0001;
+
+      o.connect(g);
+      g.connect(audioCtx.destination);
+
+      const t = audioCtx.currentTime;
+      o.start(t);
+
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + ms/1000);
+
+      o.stop(t + ms/1000 + 0.02);
+    }
+
+    function startMusic(){
+      if(musicOn) return;
+      ensureAudio();
+      musicOn = true;
+
+      let i = 0;
+      const tick = () => {
+        if(!musicOn) return;
+        const [f, d] = melody[i];
+        playTone(f, d);
+        i = (i + 1) % melody.length;
+        musicTimer = setTimeout(tick, d);
+      };
+      tick();
+    }
+
+    function stopMusic(){
+      musicOn = false;
+      if(musicTimer) clearTimeout(musicTimer);
+      musicTimer = null;
+    }
+
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", () => {
+      if(!musicOn){
+        startMusic();
+        musicBtn.textContent = "🔊 Música: ON";
+      }else{
+        stopMusic();
+        musicBtn.textContent = "🔊 Música: OFF";
+      }
+    });
+
+    /* =======================
+       📜 SONIDITO DE PAPEL (WebAudio)
+       - Suena al abrir (sacar carta)
+       - Suena al cerrar (guardar carta)
+    ======================= */
+    function paperSound(kind = "open"){
+      // kind: "open" | "close"
+      ensureAudio();
+      if(!audioCtx) return;
+
+      const dur = (kind === "open") ? 0.18 : 0.12;
+      const now = audioCtx.currentTime;
+
+      // noise buffer
+      const sampleRate = audioCtx.sampleRate;
+      const length = Math.floor(sampleRate * dur);
+      const buffer = audioCtx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // soft noise with slight “crinkle”
+      for (let i = 0; i < length; i++) {
+        const t = i / length;
+        const env = Math.pow(1 - t, 2);              // decae suave
+        const rand = (Math.random() * 2 - 1);
+        const crackle = (Math.random() < 0.02) ? (Math.random() * 0.6) : 0; // mini chasquidos
+        data[i] = (rand * 0.12 + crackle) * env;     // volumen bajito
+      }
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+
+      // Filter: papel “suave” (quita graves)
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.setValueAtTime(650, now);
+
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(4200, now);
+
+      // Gain envelope
+      const g = audioCtx.createGain();
+      const peak = (kind === "open") ? 0.22 : 0.16;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(hp);
+      hp.connect(lp);
+      lp.connect(g);
+      g.connect(audioCtx.destination);
+
+      src.start(now);
+      src.stop(now + dur + 0.02);
+    }
+
+    /* =======================
+       ⭐ Estrellas + nieve
+    ======================= */
+    function createStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'twinkle absolute';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.color = 'white';
+        star.style.fontSize = Math.random() * 0.5 + 0.3 + 'rem';
+        star.textContent = '✦';
+        container.appendChild(star);
+      }
+    }
+
+    function createSnowflakes() {
+      const container = document.getElementById('snowflakes');
+      const flakes = ['❄', '❅', '❆', '•'];
+
+      for (let i = 0; i < 40; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = (Math.random() * 5 + 8) + 's';
+        snowflake.style.animationDelay = (Math.random() * 10) + 's';
+        snowflake.style.opacity = Math.random() * 0.6 + 0.2;
+        snowflake.style.fontSize = (Math.random() * 0.8 + 0.4) + 'rem';
+        container.appendChild(snowflake);
+      }
+    }
+
+    createStars();
+    createSnowflakes();
+
+    /* =======================
+       ✉️ Abrir / Cerrar suave
+       - Animación inversa
+       - Música OFF al cerrar
+       - Papel suena al subir y bajar
+    ======================= */
+    const envelope = document.getElementById('envelope');
+    const envelopeContainer = document.getElementById('envelope-container');
+    const clickHint = document.getElementById('click-hint');
+    let isOpen = false;
+    let isAnimating = false;
+
+    function openEnvelope(){
+      if (isAnimating) return;
+      isAnimating = true;
+
+      envelope.classList.remove('closing');
+      envelope.classList.add('open');
+      clickHint.style.opacity = '0';
+
+      // 📜 papel al sacar carta
+      paperSound("open");
+
+      // 🎵 música al abrir
+      if (!musicOn) {
+        startMusic();
+        musicBtn.textContent = "🔊 Música: ON";
+      }
+
+      // libera bloqueo tras animación abrir (0.8s + delay 0.15)
+      setTimeout(() => {
+        isAnimating = false;
+        isOpen = true;
+      }, 1000);
+    }
+
+    function closeEnvelope(){
+      if (isAnimating) return;
+      isAnimating = true;
+
+      // cambia estado a closing (carta baja)
+      envelope.classList.remove('open');
+      envelope.classList.add('closing');
+
+      // 📜 papel al guardar carta
+      paperSound("close");
+
+      // 🎵 parar música al cerrar
+      if (musicOn) {
+        stopMusic();
+        musicBtn.textContent = "🔊 Música: OFF";
+      }
+
+      // al terminar caída (0.7s), limpiar clase closing
+      setTimeout(() => {
+        envelope.classList.remove('closing');
+        clickHint.style.opacity = '0.8';
+        isAnimating = false;
+        isOpen = false;
+      }, 700);
+    }
+
+    function toggleEnvelope(){
+      if (!isOpen) openEnvelope();
+      else closeEnvelope();
+    }
+
+    envelopeContainer.addEventListener('click', toggleEnvelope);
+    envelopeContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
+Carta Navideña</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { box-sizing: border-box; }
+    .script-font { font-family: 'Great Vibes', cursive; }
+    .body-font { font-family: 'Nunito', sans-serif; }
+
+    /* Snowflake + background anims */
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .snowflake {
+      position: absolute;
+      color: white;
+      pointer-events: none;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    .twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .float { animation: float 3s ease-in-out infinite; }
+
+    /* Bombillitos arriba */
+    .lights-strip{
+      position:absolute;
+      top:10px;
+      left:0;
+      right:0;
+      height:40px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      padding:6px 12px;
+      pointer-events:none;
+      z-index:20;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
+    }
+    .bulb{
+      width:12px;
+      height:18px;
+      border-radius: 10px 10px 12px 12px;
+      position:relative;
+      animation: twinkle2 1.6s infinite ease-in-out;
+    }
+    .bulb::before{
+      content:"";
+      position:absolute;
+      top:-7px;
+      left:50%;
+      width:10px;
+      height:7px;
+      transform:translateX(-50%);
+      border-radius:4px;
+      background: rgba(255,255,255,.35);
+    }
+    .b1{ background:#ff4d6d; animation-delay:0s; }
+    .b2{ background:#4cc9f0; animation-delay:.2s; }
+    .b3{ background:#f6c445; animation-delay:.4s; }
+    .b4{ background:#7ae582; animation-delay:.6s; }
+    @keyframes twinkle2{
+      0%,100%{opacity:.6; transform:translateY(0)}
+      50%{opacity:1; transform:translateY(3px)}
+    }
+
+    /* Envelope styles */
+    .envelope-container {
+      perspective: 1000px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      transition: transform 0.3s ease;
+      transform-style: preserve-3d; /* ✅ 3D real */
+    }
+    @media (min-width: 640px) {
+      .envelope { width: 350px; height: 220px; }
+    }
+    .envelope:hover { transform: scale(1.02); }
+
+    .envelope-body {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #c41e3a 0%, #8b0000 100%);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(165deg, #dc3545 0%, #c41e3a 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s ease-in-out;
+      z-index: 10;
+      border-radius: 8px 8px 0 0;
+      backface-visibility: hidden;
+    }
+    .envelope-flap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+    }
+
+    /* ✅ Abierta: solapa gira y queda por debajo de la carta */
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 4;
+    }
+
+    .envelope-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(165deg, #f5e6d3 0%, #e8d4b8 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      z-index: 3;
+    }
+
+    /* Gold seal */
+    .seal {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #ffd700 0%, #b8860b 100%);
+      border-radius: 50%;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      transition: opacity 0.3s ease;
+    }
+    .envelope.open .seal { opacity: 0; }
+
+    /* Pocket: no sobresale cerrada */
+    .pocket{
+      position:absolute;
+      inset:0;
+      border-radius:8px;
+      overflow:hidden;
+      z-index: 5;
+      pointer-events:none;
+    }
+    .envelope.open .pocket,
+    .envelope.closing .pocket{
+      overflow:visible;
+      pointer-events:auto;
+    }
+
+    /* Animaciones carta */
+    @keyframes card-rise {
+      0% { transform: translateX(-50%) translateY(0); opacity: 0; }
+      100% { transform: translateX(-50%) translateY(-180px); opacity: 1; }
+    }
+    @keyframes card-rise-mobile {
+      0% { transform: translateX(-50%) translateY(0); opacity: 0; }
+      100% { transform: translateX(-50%) translateY(-140px); opacity: 1; }
+    }
+
+    /* ✅ NUEVO: cerrar (invertida) */
+    @keyframes card-fall {
+      0% { transform: translateX(-50%) translateY(-180px); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(60%); opacity: 0; }
+    }
+    @keyframes card-fall-mobile {
+      0% { transform: translateX(-50%) translateY(-140px); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(60%); opacity: 0; }
+    }
+
+    .letter-card {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%) translateY(60%);
+      width: 90%;
+      min-height: 200px;
+      background: linear-gradient(135deg, #fffef9 0%, #f5f0e6 100%);
+      border-radius: 8px;
+      padding: 24px 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      z-index: 6;
+      opacity: 0;
+      border: 2px solid #d4af37;
+      will-change: transform, opacity;
+
+      max-height: min(70vh, 520px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    @media (min-width: 640px) {
+      .letter-card { padding: 30px 25px; min-height: 250px; }
+    }
+
+    .letter-card::-webkit-scrollbar { width: 8px; }
+    .letter-card::-webkit-scrollbar-thumb { background: rgba(0,0,0,.18); border-radius: 999px; }
+    .letter-card::-webkit-scrollbar-track { background: transparent; }
+
+    /* ✅ Abriendo */
+    .envelope.open .letter-card {
+      z-index: 30;
+      animation: card-rise-mobile 0.8s ease-in-out 0.15s forwards;
+    }
+    @media (min-width: 640px) {
+      .envelope.open .letter-card { animation: card-rise 0.8s ease-in-out 0.15s forwards; }
+    }
+
+    /* ✅ Cerrando */
+    .envelope.closing .letter-card {
+      z-index: 30;
+      animation: card-fall-mobile 0.7s ease-in-out forwards;
+    }
+    @media (min-width: 640px) {
+      .envelope.closing .letter-card { animation: card-fall 0.7s ease-in-out forwards; }
+    }
+
+    /* Contenido carta */
+    .letter-content{
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      border: 1px dashed #c41e3a;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .letter-footer{
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    /* Click hint */
+    .click-hint {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 14px;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="h-full body-font overflow-hidden">
+  <main id="main-container" class="relative h-full w-full flex items-center justify-center overflow-hidden" role="main">
+    <div id="bg-layer" class="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#1a2744] to-[#0d1f3c]"></div>
+
+    <div id="stars" class="absolute inset-0 pointer-events-none"></div>
+    <div id="snowflakes" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <div class="absolute top-0 left-0 right-0 z-10">
+      <div class="lights-strip" aria-hidden="true">
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+      </div>
+    </div>
+
+    <div class="absolute bottom-4 left-4 text-4xl float z-10" style="animation-delay: 0.2s">🎄</div>
+    <div class="absolute bottom-4 right-4 text-4xl float z-10" style="animation-delay: 0.5s">🎄</div>
+    <div class="absolute top-16 left-4 text-2xl float z-10" style="animation-delay: 0.3s">⭐</div>
+    <div class="absolute top-16 right-4 text-2xl float z-10" style="animation-delay: 0.7s">⭐</div>
+
+    <div class="absolute bottom-4 left-1/4 text-3xl float z-10 hidden sm:block" style="animation-delay: 0.4s">🎁</div>
+    <div class="absolute bottom-4 right-1/4 text-3xl float z-10 hidden sm:block" style="animation-delay: 0.6s">🎁</div>
+
+    <div class="envelope-container z-20 mt-16" id="envelope-container" role="button" aria-label="Haz clic para abrir el sobre" tabindex="0">
+      <div class="envelope" id="envelope">
+        <div class="envelope-body"></div>
+        <div class="envelope-inner"></div>
+
+        <div class="pocket">
+          <div class="letter-card" id="letter-card">
+            <div class="letter-content">
+              <div class="text-center mb-2">
+                <span class="text-xl">🎄</span> <span class="text-lg">✨</span> <span class="text-xl">🎄</span>
+              </div>
+
+              <h1 id="greeting-title" class="script-font text-3xl sm:text-4xl text-center mb-3" style="color: #c41e3a;">
+                ¡Feliz Navidad y Año Nuevo, querida familia!
+              </h1>
+
+              <p id="main-message" class="text-center text-sm sm:text-base mb-6 px-2 leading-relaxed" style="color: #2d3748;"> 
+		En esta Navidad quiero agradecer a Dios por tenerlos en mi vida.
+Ustedes son mi apoyo, mi refugio, mi lugar seguro y mi mayor bendición.
+Gracias por el amor, la paciencia, los consejos y por estar siempre,
+incluso en los momentos difíciles.
+
+Que estas fiestas llenen nuestro hogar de paz, unión y alegría,
+y que el nuevo año nos regale salud, tranquilidad y muchos momentos
+para compartir juntos.
+
+Los amo con todo mi corazón 💖
+              </p>
+
+              <p id="closing-message" class="text-center text-sm sm:text-base italic mb-2" style="color: #4a5568;">
+                  Con todo mi cariño y los mejores deseos
+                </p>
+
+                <p id="sender-name" class="script-font text-xl sm:text-2xl text-center" style="color: #b8860b;">
+                  Eli 💝
+                </p>
+
+                <div class="text-center mt-2">
+                  <span class="text-sm">❄️</span> <span class="text-xs">🎅</span> <span class="text-sm">❄️</span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-flap"></div>
+        <div class="seal"><span class="text-xl">❄️</span></div>
+      </div>
+
+      <p class="click-hint body-font" id="click-hint">✉️ Haz clic para abrir ✉️</p>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 h-8 flex items-center justify-center gap-2 z-10">
+      <span>🍃</span><span style="color:#c41e3a;">●</span><span style="color:#c41e3a;">●</span>
+      <span>🍃</span><span style="color:#c41e3a;">●</span><span style="color:#c41e3a;">●</span>
+      <span>🍃</span><span style="color:#c41e3a;">●</span><span style="color:#c41e3a;">●</span>
+      <span>🍃</span>
+    </div>
+  </main>
+
+  <button id="musicBtn"
+    style="position:fixed;right:16px;bottom:16px;z-index:9999;
+           background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.25);
+           backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px;cursor:pointer;">
+    🔊 Música: OFF
+  </button>
+
+  <script>
+    /* =======================
+       🎵 MÚSICA (melodía)
+    ======================= */
+    let audioCtx = null;
+    let musicOn = false;
+    let musicTimer = null;
+
+    const melody = [
+      [659,200],[659,200],[659,400],
+      [659,200],[659,200],[659,400],
+      [659,200],[784,200],[523,200],[587,200],[659,600],
+      [698,200],[698,200],[698,200],[698,200],[698,200],
+      [659,200],[659,200],[659,200],
+      [587,200],[587,200],[659,200],[587,400],[784,400]
+    ];
+
+    function ensureAudio(){
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if(audioCtx.state === "suspended"){
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, ms){
+      if(!audioCtx) return;
+
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+
+      o.type = "sine";
+      o.frequency.value = freq;
+
+      g.gain.value = 0.0001;
+
+      o.connect(g);
+      g.connect(audioCtx.destination);
+
+      const t = audioCtx.currentTime;
+      o.start(t);
+
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + ms/1000);
+
+      o.stop(t + ms/1000 + 0.02);
+    }
+
+    function startMusic(){
+      if(musicOn) return;
+      ensureAudio();
+      musicOn = true;
+
+      let i = 0;
+      const tick = () => {
+        if(!musicOn) return;
+        const [f, d] = melody[i];
+        playTone(f, d);
+        i = (i + 1) % melody.length;
+        musicTimer = setTimeout(tick, d);
+      };
+      tick();
+    }
+
+    function stopMusic(){
+      musicOn = false;
+      if(musicTimer) clearTimeout(musicTimer);
+      musicTimer = null;
+    }
+
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", () => {
+      if(!musicOn){
+        startMusic();
+        musicBtn.textContent = "🔊 Música: ON";
+      }else{
+        stopMusic();
+        musicBtn.textContent = "🔊 Música: OFF";
+      }
+    });
+
+    /* =======================
+       📜 SONIDITO DE PAPEL (WebAudio)
+       - Suena al abrir (sacar carta)
+       - Suena al cerrar (guardar carta)
+    ======================= */
+    function paperSound(kind = "open"){
+      // kind: "open" | "close"
+      ensureAudio();
+      if(!audioCtx) return;
+
+      const dur = (kind === "open") ? 0.18 : 0.12;
+      const now = audioCtx.currentTime;
+
+      // noise buffer
+      const sampleRate = audioCtx.sampleRate;
+      const length = Math.floor(sampleRate * dur);
+      const buffer = audioCtx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // soft noise with slight “crinkle”
+      for (let i = 0; i < length; i++) {
+        const t = i / length;
+        const env = Math.pow(1 - t, 2);              // decae suave
+        const rand = (Math.random() * 2 - 1);
+        const crackle = (Math.random() < 0.02) ? (Math.random() * 0.6) : 0; // mini chasquidos
+        data[i] = (rand * 0.12 + crackle) * env;     // volumen bajito
+      }
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+
+      // Filter: papel “suave” (quita graves)
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.setValueAtTime(650, now);
+
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(4200, now);
+
+      // Gain envelope
+      const g = audioCtx.createGain();
+      const peak = (kind === "open") ? 0.22 : 0.16;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(hp);
+      hp.connect(lp);
+      lp.connect(g);
+      g.connect(audioCtx.destination);
+
+      src.start(now);
+      src.stop(now + dur + 0.02);
+    }
+
+    /* =======================
+       ⭐ Estrellas + nieve
+    ======================= */
+    function createStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'twinkle absolute';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.color = 'white';
+        star.style.fontSize = Math.random() * 0.5 + 0.3 + 'rem';
+        star.textContent = '✦';
+        container.appendChild(star);
+      }
+    }
+
+    function createSnowflakes() {
+      const container = document.getElementById('snowflakes');
+      const flakes = ['❄', '❅', '❆', '•'];
+
+      for (let i = 0; i < 40; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = (Math.random() * 5 + 8) + 's';
+        snowflake.style.animationDelay = (Math.random() * 10) + 's';
+        snowflake.style.opacity = Math.random() * 0.6 + 0.2;
+        snowflake.style.fontSize = (Math.random() * 0.8 + 0.4) + 'rem';
+        container.appendChild(snowflake);
+      }
+    }
+
+    createStars();
+    createSnowflakes();
+
+    /* =======================
+       ✉️ Abrir / Cerrar suave
+       - Animación inversa
+       - Música OFF al cerrar
+       - Papel suena al subir y bajar
+    ======================= */
+    const envelope = document.getElementById('envelope');
+    const envelopeContainer = document.getElementById('envelope-container');
+    const clickHint = document.getElementById('click-hint');
+    let isOpen = false;
+    let isAnimating = false;
+
+    function openEnvelope(){
+      if (isAnimating) return;
+      isAnimating = true;
+
+      envelope.classList.remove('closing');
+      envelope.classList.add('open');
+      clickHint.style.opacity = '0';
+
+      // 📜 papel al sacar carta
+      paperSound("open");
+
+      // 🎵 música al abrir
+      if (!musicOn) {
+        startMusic();
+        musicBtn.textContent = "🔊 Música: ON";
+      }
+
+      // libera bloqueo tras animación abrir (0.8s + delay 0.15)
+      setTimeout(() => {
+        isAnimating = false;
+        isOpen = true;
+      }, 1000);
+    }
+
+    function closeEnvelope(){
+      if (isAnimating) return;
+      isAnimating = true;
+
+      // cambia estado a closing (carta baja)
+      envelope.classList.remove('open');
+      envelope.classList.add('closing');
+
+      // 📜 papel al guardar carta
+      paperSound("close");
+
+      // 🎵 parar música al cerrar
+      if (musicOn) {
+        stopMusic();
+        musicBtn.textContent = "🔊 Música: OFF";
+      }
+
+      // al terminar caída (0.7s), limpiar clase closing
+      setTimeout(() => {
+        envelope.classList.remove('closing');
+        clickHint.style.opacity = '0.8';
+        isAnimating = false;
+        isOpen = false;
+      }, 700);
+    }
+
+    function toggleEnvelope(){
+      if (!isOpen) openEnvelope();
+      else closeEnvelope();
+    }
+
+    envelopeContainer.addEventListener('click', toggleEnvelope);
+    envelopeContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
